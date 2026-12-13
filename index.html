@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1e2e">
+  <meta name="description" content="Aprenda C# construindo um RPG 2D na Unity, uma etapa por semana, com uma comunidade de iniciantes.">
+  <title>[NOME DO JOGO] — Aprenda C# construindo um RPG 2D</title>
+
+  <!-- A única dependência externa é a fonte do Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Página inicial — [NOME DO JOGO]">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy"><strong>RPG EM CONSTRUÇÃO</strong><small>APRENDA FAZENDO</small></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#sobre">O projeto</a>
+        <a href="#roteiro">Roteiro</a>
+        <a href="#jogue">Protótipo</a>
+        <a href="#participar">Como participar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-spark hero-spark-one" aria-hidden="true">✦</div>
+      <div class="hero-spark hero-spark-two" aria-hidden="true">✧</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> PROJETO COMUNITÁRIO · UNITY + C#</p>
+          <h1 id="hero-title">[NOME DO JOGO]</h1>
+          <p class="hero-subtitle">Aprenda C# construindo um RPG 2D, uma etapa por semana</p>
+          <p class="hero-description">Comece do zero, construa um jogo de verdade e aprenda no seu ritmo junto com outras pessoas.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" data-link="discord" href="#links-rapidos">
+              Entrar no Discord <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" data-link="roteiro" href="#roteiro">
+              Ver o roteiro <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <ul class="hero-highlights" aria-label="Sobre o projeto">
+            <li><span aria-hidden="true">◆</span> Uma entrega por semana</li>
+            <li><span aria-hidden="true">◆</span> Aprendizado em comunidade</li>
+          </ul>
+        </div>
+
+        <figure class="game-frame">
+          <div class="frame-topbar" aria-hidden="true">
+            <span class="frame-dots"><i></i><i></i><i></i></span>
+            <span class="frame-label">PRÉVIA DO JOGO</span>
+            <span class="frame-version">UNITY · 2D</span>
+          </div>
+          <div class="game-viewport">
+            <img class="gameplay-image" src="assets/gameplay.gif" alt="Captura de gameplay do projeto [NOME DO JOGO]">
+            <div class="gameplay-fallback" aria-hidden="true">
+              <div class="scene-sky">
+                <span class="scene-star star-one"></span>
+                <span class="scene-star star-two"></span>
+                <span class="scene-star star-three"></span>
+                <span class="scene-moon"></span>
+                <span class="scene-cloud cloud-one"></span>
+                <span class="scene-cloud cloud-two"></span>
+                <div class="scene-hills"></div>
+                <div class="scene-ground"></div>
+                <span class="scene-tree tree-one"></span>
+                <span class="scene-tree tree-two"></span>
+                <span class="scene-coin"></span>
+                <span class="scene-player"><i></i></span>
+              </div>
+              <span class="scene-caption">CAPTURA DO JOGO EM BREVE</span>
+            </div>
+          </div>
+          <figcaption class="frame-caption"><span class="caption-spark" aria-hidden="true">✦</span> Um mundo começa com uma linha de código.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Sobre o projeto -->
+    <section class="section about-section" id="sobre" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">UMA AVENTURA EM GRUPO</p>
+          <h2 id="about-title">Aprender fica melhor <span>fazendo junto.</span></h2>
+          <p>Um projeto para tirar a programação do papel e transformar cada conceito em algo jogável.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 19 12l8.5 3-8.5 3-3 8.5L13 18l-8.5-3 8.5-3 3-8.5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m25 4 .8 2.2L28 7l-2.2.8L25 10l-.8-2.2L22 7l2.2-.8L25 4Z" fill="currentColor"/></svg>
+            </div>
+            <h3>Sem experiência necessária</h3>
+            <p>Qualquer pessoa pode entrar. Vamos aprender os fundamentos enquanto construímos, sem exigir conhecimento prévio.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="m11 9-7 7 7 7M21 9l7 7-7 7M19 5l-6 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Aprender fazendo</h3>
+            <p>Cada semana termina com uma entrega que funciona no jogo. Você vê o resultado do código na tela.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><circle cx="12" cy="11" r="4" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="13" r="3" stroke="currentColor" stroke-width="2.5"/><path d="M4 26c0-4.1 3.6-7 8-7s8 2.9 8 7M21 20c3.7-.1 6.5 2.1 7 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Comunidade</h3>
+            <p>Tire dúvidas, troque revisão de código e faça playtests com outras pessoas que também estão aprendendo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Roteiro das sete semanas -->
+    <section class="section roadmap-section" id="roteiro" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-heading section-heading-centered">
+          <p class="section-kicker">SETE SEMANAS, UM JOGO JOGÁVEL</p>
+          <h2 id="roadmap-title">Roteiro das 7 semanas</h2>
+          <p>Uma etapa por semana: conceitos de programação aplicados diretamente ao seu RPG 2D.</p>
+        </div>
+
+        <p class="roadmap-note"><span aria-hidden="true">✦</span> Os critérios de pronto são sugestões iniciais; revise-os para combinar com o escopo e o ritmo do projeto.</p>
+        <ol class="roadmap-list" id="roadmap-list" aria-label="Etapas do roteiro de sete semanas">
+          <!-- Os cards são montados a partir do array ROTEIRO em script.js. -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Protótipo -->
+    <section class="section prototype-section" id="jogue" aria-labelledby="prototype-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">DO CÓDIGO PARA A TELA</p>
+          <h2 id="prototype-title">Jogue o protótipo</h2>
+          <p>Uma prévia do que a comunidade está construindo. O jogo abre aqui assim que a build WebGL estiver pronta.</p>
+        </div>
+
+        <div class="prototype-shell">
+          <div class="prototype-stage">
+            <div class="prototype-placeholder" id="prototype-placeholder" role="status">
+              <span class="prototype-pixel" aria-hidden="true">✦</span>
+              <p class="section-kicker">PRÓXIMA PARADA</p>
+              <h3>Em breve</h3>
+              <p>O protótipo jogável vai aparecer aqui quando a build WebGL for adicionada ao projeto.</p>
+            </div>
+            <iframe
+              id="prototype-frame"
+              src="assets/build/index.html"
+              title="Protótipo do RPG 2D em Unity"
+              loading="lazy"
+              allow="fullscreen; gamepad; autoplay"
+              allowfullscreen
+              hidden>
+              Seu navegador não conseguiu carregar o protótipo. Tente abrir em outro navegador.
+            </iframe>
+          </div>
+          <div class="prototype-footer">
+            <p><strong>Dica:</strong> para jogar com mais conforto, abra o protótipo em tela cheia quando a build estiver disponível.</p>
+            <button class="button button-secondary fullscreen-button" id="fullscreen-button" type="button" hidden>
+              <span aria-hidden="true">⛶</span> Abrir em tela cheia
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Como participar -->
+    <section class="section participate-section" id="participar" aria-labelledby="participate-title">
+      <div class="container">
+        <div class="section-heading section-heading-centered">
+          <p class="section-kicker">SUA PRIMEIRA MISSÃO</p>
+          <h2 id="participate-title">Como participar</h2>
+          <p>Não precisa esperar saber programar. É só chegar, acompanhar e construir no seu tempo.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>Entre no Discord</h3>
+            <p>Chegue ao servidor para conhecer a comunidade e acompanhar os avisos do projeto.</p>
+            <a class="text-link" data-link="discord" href="#links-rapidos">Entrar no servidor <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>Apresente-se</h3>
+            <p>No canal de apresentações, conte um pouco sobre você e o que gostaria de aprender.</p>
+            <a class="text-link" data-link="discord" href="#links-rapidos">Encontrar a comunidade <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Acompanhe a aula da semana</h3>
+            <p>Siga o roteiro semanal e veja os conceitos sendo aplicados a uma parte do jogo.</p>
+            <a class="text-link" data-link="youtube" href="#links-rapidos">Ver o canal <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">04</span>
+            <h3>Poste seu progresso</h3>
+            <p>Compartilhe sua entrega, peça ajuda quando precisar e celebre cada avanço.</p>
+            <a class="text-link" data-link="discord" href="#links-rapidos">Compartilhar no Discord <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Links rápidos -->
+    <section class="section quick-links-section" id="links-rapidos" aria-labelledby="quick-links-title">
+      <div class="container">
+        <div class="section-heading section-heading-centered">
+          <p class="section-kicker">PORTAIS PARA A AVENTURA</p>
+          <h2 id="quick-links-title">Links rápidos</h2>
+          <p>Guarde estes atalhos para voltar ao projeto sempre que quiser.</p>
+        </div>
+
+        <div class="quick-links-grid">
+          <a class="quick-link quick-link-discord" data-link="discord" href="#links-rapidos">
+            <span class="quick-link-symbol" aria-hidden="true">◈</span>
+            <span class="quick-link-copy"><small>CONVERSE COM A COMUNIDADE</small><strong>Discord</strong><span>Entre, tire dúvidas e compartilhe seu progresso.</span></span>
+            <span class="quick-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="quick-link" data-link="github" href="#links-rapidos">
+            <span class="quick-link-symbol" aria-hidden="true">⌘</span>
+            <span class="quick-link-copy"><small>ACOMPANHE O CÓDIGO</small><strong>GitHub</strong><span>Repositório do projeto e arquivos do site.</span></span>
+            <span class="quick-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="quick-link" data-link="youtube" href="#links-rapidos">
+            <span class="quick-link-symbol" aria-hidden="true">▶</span>
+            <span class="quick-link-copy"><small>ASSISTA ÀS AULAS</small><strong>YouTube</strong><span>Aulas e materiais em vídeo do projeto.</span></span>
+            <span class="quick-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="quick-link quick-link-roadmap" data-link="roteiro" href="#roteiro">
+            <span class="quick-link-symbol" aria-hidden="true">✦</span>
+            <span class="quick-link-copy"><small>PLANEJE SUA JORNADA</small><strong>Roteiro completo</strong><span>Veja as sete etapas deste próprio roteiro.</span></span>
+            <span class="quick-link-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="links-note">Os endereços do GitHub e do YouTube podem ser definidos no objeto <code>LINKS</code> em <code>script.js</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#topo"><span aria-hidden="true">✦</span> [NOME DO JOGO]</a>
+      <p>© <span id="current-year">2026</span> · Feito em comunidade, uma etapa por semana.</p>
+      <a class="back-to-top" href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="link-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body>
+</html>
