@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: rgp-unity-site
+    runtime: static
+    branch: main
+    buildCommand: "echo 'No build step required'"
+    staticPublishPath: .
