@@ -20,6 +20,16 @@ O checklist do roteiro salva o progresso no navegador da pessoa participante (lo
 4. Coloque a captura do jogo em `assets/gameplay.gif`. Sem ela, o site mostra uma ilustração de reserva.
 5. Quando existir uma build WebGL, coloque seus arquivos em `assets/build/`. O site mostra "Em breve" enquanto `assets/build/index.html` não estiver disponível.
 
-## Publicação
+## Hospedagem no Render
+
+O arquivo `render.yaml` configura um Static Site ligado à branch `main`, publica a raiz do repositório e não instala dependências nem executa build.
+
+1. No Render, escolha **New → Blueprint** e conecte este repositório GitHub.
+2. Selecione a branch `main` e confirme a configuração encontrada em `render.yaml`.
+3. Crie o Blueprint. O Render vai publicar o site e fornecer um endereço `*.onrender.com`.
+
+Também é possível criar um **Static Site** manualmente: escolha a branch `main`, deixe **Root Directory** em branco, use o comando de build `echo 'No build step required'` e defina **Publish Directory** como `.`.
+
+## GitHub Pages e teste local
 
 O projeto não precisa de instalação, framework ou etapa de build. Para testar, abra `index.html` em um servidor estático local. Para publicar no GitHub Pages, configure o repositório para servir a pasta raiz da branch `main`.
