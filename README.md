@@ -1,35 +1,31 @@
 # RGP---Unity---Site
 
-Site estático de apresentação para uma comunidade que aprende programação construindo um RPG 2D com Unity e C#.
+Site estático de apresentação de `[NOME DO JOGO]`, um RPG 2D desenvolvido com Unity e C#. A página destaca o jogo, suas capturas e o protótipo — não é um curso ou roteiro de aulas.
 
 ## Arquivos principais
 
-- `index.html`: estrutura e textos da página.
-- `styles.css`: identidade visual, layout responsivo e cores em `:root`.
-- `script.js`: links configuráveis, roteiro semanal e acompanhamento de progresso local.
-- `assets/gameplay.gif`: imagem ou GIF de gameplay a adicionar.
-- `assets/build/index.html`: entrada da build WebGL da Unity a adicionar quando estiver pronta.
+- `index.html`: seções de apresentação, galeria e demo.
+- `styles.css`: identidade visual responsiva e cores em `:root`.
+- `script.js`: links oficiais, imagens e controles do protótipo.
+- `assets/gameplay.gif`: captura principal do jogo para o destaque da página.
+- `assets/screenshots/`: capturas de cenário, personagens e gameplay.
+- `assets/build/index.html`: entrada da build WebGL da Unity, quando estiver pronta.
+- `render.yaml`: configuração do site estático no Render.
 
-O checklist do roteiro salva o progresso no navegador da pessoa participante (localStorage); nenhum dado é enviado a um servidor.
+## Atualizar o conteúdo do jogo
 
-## Personalização rápida
-
-1. Abra `script.js` e substitua os valores de `LINKS.github` e `LINKS.youtube` pelos endereços reais.
-2. Atualize o título `[NOME DO JOGO]` em `index.html` quando o nome do jogo estiver definido.
-3. Edite o array `ROTEIRO` em `script.js` para ajustar as semanas e os critérios de pronto.
-4. Coloque a captura do jogo em `assets/gameplay.gif`. Sem ela, o site mostra uma ilustração de reserva.
-5. Quando existir uma build WebGL, coloque seus arquivos em `assets/build/`. O site mostra "Em breve" enquanto `assets/build/index.html` não estiver disponível.
+1. Substitua `[NOME DO JOGO]` pelo nome definitivo em `index.html`.
+2. Adicione o GIF principal em `assets/gameplay.gif`.
+3. Adicione as capturas em `assets/screenshots/mundo.png`, `assets/screenshots/personagens.png` e `assets/screenshots/gameplay.png`. Enquanto cada arquivo não existir, a página mostra uma arte de reserva.
+4. Atualize `LINKS.github` e `LINKS.youtube` no começo de `script.js` quando os endereços oficiais estiverem definidos.
+5. Coloque os arquivos da demo WebGL em `assets/build/`, mantendo `index.html` como entrada. A área de jogo sai de “Em breve” quando a página da build estiver disponível.
 
 ## Hospedagem no Render
 
-O arquivo `render.yaml` configura um Static Site ligado à branch `main`, publica a raiz do repositório e não instala dependências nem executa build.
+`render.yaml` configura um Static Site ligado à branch `main`, publica a raiz do repositório e não precisa de dependências nem de uma etapa de build.
 
-1. No Render, escolha **New → Blueprint** e conecte este repositório GitHub.
-2. Selecione a branch `main` e confirme a configuração encontrada em `render.yaml`.
-3. Crie o Blueprint. O Render vai publicar o site e fornecer um endereço `*.onrender.com`.
+No Render, escolha **New → Blueprint**, conecte este repositório GitHub, selecione `main` e confirme a configuração do Blueprint. Após a criação, o Render fornece um endereço `*.onrender.com`.
 
-Também é possível criar um **Static Site** manualmente: escolha a branch `main`, deixe **Root Directory** em branco, use o comando de build `echo 'No build step required'` e defina **Publish Directory** como `.`.
+Para configurar manualmente, crie um **Static Site** com a branch `main`, deixe **Root Directory** em branco, use `echo 'No build step required'` como comando de build e `.` como **Publish Directory**.
 
-## GitHub Pages e teste local
-
-O projeto não precisa de instalação, framework ou etapa de build. Para testar, abra `index.html` em um servidor estático local. Para publicar no GitHub Pages, configure o repositório para servir a pasta raiz da branch `main`.
+O site também pode ser servido pelo GitHub Pages usando a pasta raiz da branch `main`.

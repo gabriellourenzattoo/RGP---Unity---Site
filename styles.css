@@ -224,8 +224,7 @@ button {
 }
 
 .eyebrow,
-.section-kicker,
-.week-label {
+.section-kicker {
   color: var(--color-gold);
   font-size: 0.67rem;
   font-weight: 900;
@@ -431,14 +430,14 @@ button {
   background: #1b3042;
 }
 
-.gameplay-image {
+.showcase-image {
   display: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.game-frame.has-gameplay .gameplay-image {
+[data-image-frame].has-image .showcase-image {
   display: block;
 }
 
@@ -449,7 +448,7 @@ button {
   background: #213b51;
 }
 
-.game-frame.has-gameplay .gameplay-fallback {
+.game-frame.has-image .gameplay-fallback {
   display: none;
 }
 
@@ -631,7 +630,7 @@ button {
 }
 
 .about-section,
-.participate-section {
+.gallery-section {
   background: rgba(23, 41, 61, 0.62);
 }
 
@@ -698,8 +697,7 @@ button {
   height: 31px;
 }
 
-.info-card h3,
-.step-card h3 {
+.info-card h3 {
   margin: 20px 0 8px;
   color: var(--color-cream);
   font-size: 1.1rem;
@@ -707,292 +705,174 @@ button {
   line-height: 1.35;
 }
 
-.info-card p,
-.step-card p {
+.info-card p {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.94rem;
 }
 
 .info-card,
-.step-card,
-.roadmap-card {
+.gallery-card {
   transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
 @media (hover: hover) {
   .info-card:hover,
-  .step-card:hover,
-  .roadmap-card:hover {
+  .gallery-card:hover {
     transform: translate(-2px, -2px);
     border-color: var(--color-gold);
   }
 }
 
-/* Roteiro semanal em linha do tempo vertical. */
-.roadmap-section {
-  background: linear-gradient(180deg, rgba(15, 30, 46, 0.96), rgba(23, 41, 61, 0.56));
-}
-
-.roadmap-note {
-  display: flex;
-  max-width: 780px;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 auto 30px;
-  padding: 12px 16px;
-  border-left: 3px solid var(--color-gold);
-  color: var(--color-muted);
-  background: rgba(242, 193, 78, 0.07);
-  font-size: 0.88rem;
-}
-
-.roadmap-note span {
+.game-facts .fact-label {
+  margin: 17px 0 2px;
   color: var(--color-gold);
-}
-
-.roadmap-progress {
-  max-width: 900px;
-  margin: 0 auto 28px;
-  padding: 17px 20px 13px;
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-gold);
-  background: var(--color-panel);
-}
-
-.progress-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.progress-label {
-  margin: 0 0 2px;
-  color: var(--color-gold);
-  font-size: 0.62rem;
+  font-size: 0.63rem;
   font-weight: 900;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
 }
 
-.progress-count {
+.game-facts .info-card h3 {
+  margin: 0 0 6px;
+}
+
+.game-facts .info-card p:last-child {
+  line-height: 1.5;
+}
+
+/* Galeria de capturas, com arte de reserva até as imagens reais chegarem. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  min-width: 0;
   margin: 0;
-  color: var(--color-cream);
-  font-size: 0.95rem;
-  font-weight: 900;
-}
-
-.progress-reset {
-  padding: 7px 10px;
-  border: 1px solid var(--color-border);
-  color: var(--color-muted);
-  background: transparent;
-  font-size: 0.78rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.progress-reset:hover {
-  border-color: var(--color-gold);
-  color: var(--color-gold);
-}
-
-.progress-meter {
-  display: block;
-  width: 100%;
-  height: 13px;
-  margin: 12px 0 6px;
   overflow: hidden;
-  appearance: none;
-  border: 0;
-  background: var(--color-bg);
-}
-
-.progress-meter::-webkit-progress-bar {
-  background: var(--color-bg);
-}
-
-.progress-meter::-webkit-progress-value {
-  background: var(--color-gold);
-  transition: width 180ms ease;
-}
-
-.progress-meter::-moz-progress-bar {
-  background: var(--color-gold);
-}
-
-.progress-note {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 0.75rem;
-}
-
-.roadmap-list {
-  position: relative;
-  display: grid;
-  max-width: 900px;
-  gap: 22px;
-  margin: 0 auto;
-  padding: 8px 0;
-  list-style: none;
-}
-
-.roadmap-list::before {
-  position: absolute;
-  top: 38px;
-  bottom: 38px;
-  left: 24px;
-  width: 3px;
-  background: repeating-linear-gradient(to bottom, var(--color-purple) 0 10px, transparent 10px 17px);
-  content: "";
-}
-
-.roadmap-item {
-  position: relative;
-  display: grid;
-  align-items: start;
-  grid-template-columns: 50px minmax(0, 1fr);
-  gap: 22px;
-}
-
-.roadmap-marker {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 50px;
-  height: 50px;
-  place-items: center;
-  border: 2px solid var(--color-gold);
-  color: var(--color-bg);
-  background: var(--color-gold);
-  box-shadow: 4px 4px 0 var(--color-purple);
-  font-size: 0.8rem;
-  font-weight: 900;
-}
-
-.roadmap-card {
-  padding: 22px 24px;
   border: 1px solid var(--color-border);
   background: var(--color-panel);
-  box-shadow: 4px 4px 0 rgba(23, 41, 61, 0.95);
+  box-shadow: 4px 4px 0 rgba(123, 94, 167, 0.5);
 }
 
-.roadmap-card-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 16px;
+.gallery-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.42;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(180deg, #263d5b 0 62%, #50614d 62% 100%);
 }
 
-.week-label {
-  flex: 0 0 auto;
-  margin: 0;
-  font-size: 0.6rem;
-}
-
-.roadmap-card h3 {
-  margin: 0;
-  color: var(--color-cream);
-  font-size: 1.13rem;
-  font-weight: 900;
-  line-height: 1.35;
-}
-
-.concept-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-}
-
-.concept-item {
-  padding: 12px 14px;
-  border-left: 2px solid var(--color-purple);
-  background: rgba(15, 30, 46, 0.55);
-}
-
-.concept-item dt {
-  margin-bottom: 3px;
-  color: var(--color-muted);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.concept-item dd {
-  margin: 0;
-  color: var(--color-cream);
-  font-size: 0.94rem;
-  font-weight: 800;
-}
-
-.ready-criterion {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 14px 0 0;
-  color: var(--color-muted);
-  font-size: 0.88rem;
-}
-
-.ready-criterion span {
-  flex: 0 0 auto;
-  color: var(--color-green);
-  font-weight: 900;
-}
-
-.week-completion {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 16px;
-  color: var(--color-cream);
-  font-size: 0.83rem;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.week-checkbox {
-  display: grid;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  place-content: center;
-  margin: 0;
-  appearance: none;
-  border: 2px solid var(--color-purple);
-  background: var(--color-bg);
-  cursor: pointer;
-}
-
-.week-checkbox::before {
-  width: 9px;
-  height: 5px;
-  border-bottom: 2px solid var(--color-bg);
-  border-left: 2px solid var(--color-bg);
+.gallery-visual::before,
+.gallery-visual::after {
+  position: absolute;
+  z-index: 0;
   content: "";
-  opacity: 0;
-  transform: rotate(-45deg) translate(1px, -1px);
+  pointer-events: none;
 }
 
-.week-checkbox:checked {
-  border-color: var(--color-green);
-  background: var(--color-green);
+.gallery-card-world .gallery-visual::before {
+  right: -5%;
+  bottom: 22%;
+  left: -5%;
+  height: 45%;
+  background: #394f4b;
+  clip-path: polygon(0 100%, 0 66%, 18% 25%, 33% 66%, 51% 12%, 68% 70%, 84% 31%, 100% 70%, 100% 100%);
 }
 
-.week-checkbox:checked::before {
-  opacity: 1;
+.gallery-card-world .gallery-visual::after {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24%;
+  border-top: 7px solid #87a65c;
+  background: repeating-linear-gradient(90deg, #526348 0 30px, #5a684c 30px 60px);
 }
 
-.roadmap-item.is-complete .roadmap-marker {
-  border-color: var(--color-green);
-  background: var(--color-green);
-  box-shadow: 4px 4px 0 var(--color-purple);
+.gallery-card-characters .gallery-visual {
+  background: linear-gradient(180deg, #303b62 0 66%, #303e3d 66% 100%);
 }
 
-.roadmap-item.is-complete .roadmap-card {
-  border-color: rgba(143, 191, 131, 0.58);
+.gallery-card-characters .gallery-visual::before {
+  bottom: 32%;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  border: 3px solid #17293d;
+  background: #e8b880;
+  box-shadow: 0 22px 0 2px #7b5ea7, -24px 31px 0 -7px #f2c14e, 24px 31px 0 -7px #f2c14e;
+}
+
+.gallery-card-gameplay .gallery-visual {
+  background: linear-gradient(180deg, #314563 0 68%, #425742 68% 100%);
+}
+
+.gallery-card-gameplay .gallery-visual::before {
+  right: 0;
+  bottom: 22%;
+  left: 0;
+  height: 8px;
+  background: #d1a75a;
+  box-shadow: 0 13px 0 #665a49, 0 26px 0 #665a49;
+}
+
+.gallery-card-gameplay .gallery-visual::after {
+  bottom: 33%;
+  left: 28%;
+  width: 14px;
+  height: 18px;
+  border: 3px solid #fbe27c;
+  background: #d9913d;
+}
+
+.gallery-visual .showcase-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.gallery-placeholder {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding: 14px;
+  background: linear-gradient(180deg, transparent 25%, rgba(15, 30, 46, 0.66));
+}
+
+.gallery-placeholder span {
+  padding: 5px 8px;
+  border: 1px solid rgba(245, 236, 215, 0.4);
+  color: var(--color-cream);
+  background: rgba(15, 30, 46, 0.82);
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+[data-image-frame].has-image .gallery-placeholder {
+  display: none;
+}
+
+.gallery-caption {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px 16px;
+}
+
+.gallery-caption span {
+  color: var(--color-gold);
+  font-size: 0.59rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.gallery-caption strong {
+  color: var(--color-cream);
+  font-size: 1rem;
+  font-weight: 900;
 }
 
 /* Área da build WebGL. */
@@ -1101,65 +981,7 @@ button {
   font-size: 0.82rem;
 }
 
-/* Cartões com os passos para entrar na comunidade. */
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.step-card {
-  display: flex;
-  min-height: 275px;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 22px 20px;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  box-shadow: 4px 4px 0 rgba(123, 94, 167, 0.52);
-}
-
-.step-number {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid var(--color-purple);
-  color: var(--color-gold);
-  background: rgba(123, 94, 167, 0.15);
-  font-size: 0.77rem;
-  font-weight: 900;
-}
-
-.step-card h3 {
-  margin-top: 19px;
-  font-size: 1rem;
-}
-
-.step-card p {
-  margin-bottom: 18px;
-  font-size: 0.88rem;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: auto;
-  color: var(--color-gold);
-  font-size: 0.86rem;
-  font-weight: 900;
-  text-decoration: none;
-}
-
-.text-link:hover {
-  color: var(--color-cream);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* Atalhos de saída para a comunidade, o código e as aulas. */
+/* Atalhos para acompanhar novidades e bastidores do projeto. */
 .quick-links-section {
   background: linear-gradient(180deg, rgba(23, 41, 61, 0.7), rgba(15, 30, 46, 0.92));
 }
@@ -1168,6 +990,10 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.follow-links-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .quick-link {
@@ -1316,7 +1142,8 @@ button {
     gap: 42px;
   }
 
-  .steps-grid {
+  .gallery-grid,
+  .follow-links-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1394,14 +1221,6 @@ button {
     margin-bottom: 30px;
   }
 
-  .roadmap-card-heading {
-    display: block;
-  }
-
-  .week-label {
-    margin-bottom: 8px;
-  }
-
   .prototype-stage {
     min-height: 310px;
   }
@@ -1427,20 +1246,6 @@ button {
 @media (max-width: 520px) {
   .container {
     width: min(var(--page-width), calc(100% - 30px));
-  }
-
-  .roadmap-progress {
-    padding: 14px 12px 11px;
-  }
-
-  .progress-header {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .progress-reset {
-    margin-left: auto;
-    white-space: nowrap;
   }
 
   .brand-copy strong {
@@ -1482,51 +1287,10 @@ button {
     font-size: 1.02rem;
   }
 
-  .roadmap-list {
-    gap: 17px;
-  }
-
-  .roadmap-list::before {
-    left: 17px;
-  }
-
-  .roadmap-item {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .roadmap-marker {
-    width: 36px;
-    height: 36px;
-    box-shadow: 3px 3px 0 var(--color-purple);
-    font-size: 0.67rem;
-  }
-
-  .roadmap-card {
-    padding: 17px 15px;
-  }
-
-  .roadmap-card h3 {
-    font-size: 1rem;
-  }
-
-  .concept-list {
+  .gallery-grid,
+  .quick-links-grid,
+  .follow-links-grid {
     grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .ready-criterion {
-    display: grid;
-    gap: 2px;
-  }
-
-  .steps-grid,
-  .quick-links-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .step-card {
-    min-height: 0;
   }
 
   .quick-link {
