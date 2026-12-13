@@ -1,5 +1,11 @@
-# Arquivos do jogo
+# Imagens e arquivos do jogo
 
-Adicione aqui `gameplay.gif` quando houver uma captura de tela ou GIF do jogo. Enquanto isso, a página mostra uma ilustração de reserva.
+Adicione a captura principal em `gameplay.gif`. A galeria procura também:
 
-A build WebGL da Unity deve ficar em `assets/build/`, com `index.html` como página de entrada. A pasta da build ainda não foi criada porque o protótipo não existe.
+- `screenshots/mundo.png`
+- `screenshots/personagens.png`
+- `screenshots/gameplay.png`
+
+Enquanto as imagens não existirem, o site mostra artes de reserva sem quebrar o layout.
+
+Quando a demo WebGL estiver pronta, coloque os arquivos em `build/` e mantenha `build/index.html` como entrada. A página exibe a mensagem “Em breve” até encontrar essa build.
