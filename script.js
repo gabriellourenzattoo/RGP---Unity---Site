@@ -83,9 +83,94 @@ function renderizarRoteiro() {
           </div>
         </dl>
         <p class="ready-criterion"><span>Critério de pronto</span>${etapa.pronto}</p>
+        <label class="week-completion">
+          <input class="week-checkbox" type="checkbox" data-week="${etapa.semana}" aria-label="Marcar a semana ${etapa.semana} como concluída">
+          <span>Concluí esta etapa</span>
+        </label>
       </article>
     </li>
   `).join("");
+}
+
+// Guarda as semanas concluídas neste navegador, sem enviar dados a um servidor.
+const CHAVE_PROGRESSO = "rgp-unity-site-progresso-v1";
+let semanasConcluidas = new Set();
+let armazenamentoDisponivel = true;
+
+function carregarProgresso() {
+  try {
+    const salvo = JSON.parse(window.localStorage.getItem(CHAVE_PROGRESSO) || "[]");
+    const semanasValidas = new Set(ROTEIRO.map((etapa) => etapa.semana));
+    if (!Array.isArray(salvo)) return new Set();
+    return new Set(salvo.filter((semana) => Number.isInteger(semana) && semanasValidas.has(semana)));
+  } catch {
+    armazenamentoDisponivel = false;
+    return new Set();
+  }
+}
+
+function salvarProgresso() {
+  try {
+    window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify([...semanasConcluidas].sort((a, b) => a - b)));
+  } catch {
+    armazenamentoDisponivel = false;
+  }
+}
+
+function atualizarProgresso() {
+  const contador = document.querySelector("#progress-count");
+  const medidor = document.querySelector("#roadmap-progress");
+  const botaoZerar = document.querySelector("#reset-progress");
+  const nota = document.querySelector("#progress-note");
+  const total = ROTEIRO.length;
+  const concluidas = semanasConcluidas.size;
+
+  if (contador) contador.textContent = `${concluidas} de ${total} semanas concluídas`;
+  if (medidor) {
+    medidor.max = total;
+    medidor.value = concluidas;
+  }
+  if (botaoZerar) botaoZerar.hidden = concluidas === 0;
+  if (nota) {
+    nota.textContent = armazenamentoDisponivel
+      ? "Seu progresso fica salvo neste navegador."
+      : "O navegador não permite salvar agora; seu progresso vale até fechar esta página.";
+  }
+
+  document.querySelectorAll(".roadmap-item").forEach((item) => {
+    const caixa = item.querySelector(".week-checkbox");
+    if (!caixa) return;
+    const concluida = semanasConcluidas.has(Number(caixa.dataset.week));
+    caixa.checked = concluida;
+    item.classList.toggle("is-complete", concluida);
+  });
+}
+
+function configurarProgresso() {
+  const caixas = document.querySelectorAll(".week-checkbox");
+  const botaoZerar = document.querySelector("#reset-progress");
+  if (!caixas.length) return;
+
+  semanasConcluidas = carregarProgresso();
+  caixas.forEach((caixa) => {
+    caixa.addEventListener("change", () => {
+      const semana = Number(caixa.dataset.week);
+      if (caixa.checked) semanasConcluidas.add(semana);
+      else semanasConcluidas.delete(semana);
+      salvarProgresso();
+      atualizarProgresso();
+    });
+  });
+
+  if (botaoZerar) {
+    botaoZerar.addEventListener("click", () => {
+      semanasConcluidas.clear();
+      salvarProgresso();
+      atualizarProgresso();
+    });
+  }
+
+  atualizarProgresso();
 }
 
 // Mostra um aviso discreto quando alguém clica em um link ainda não configurado.
@@ -133,6 +218,43 @@ function configurarLinks() {
       });
     }
   });
+}
+
+// Mostra a captura real quando o arquivo de gameplay for adicionado ao projeto.
+function configurarGameplay() {
+  const imagem = document.querySelector(".gameplay-image");
+  const moldura = document.querySelector(".game-frame");
+  if (!imagem || !moldura) return;
+
+  const mostrarCaptura = () => moldura.classList.add("has-gameplay");
+  imagem.addEventListener("load", mostrarCaptura);
+  if (imagem.complete && imagem.naturalWidth > 0) mostrarCaptura();
+}
+
+// Marca no menu a seção que está visível para orientar quem está rolando a página.
+function configurarNavegacaoAtiva() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const links = [...document.querySelectorAll(".site-nav a[href^='#']")];
+  const secoes = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (!secoes.length) return;
+
+  const observador = new IntersectionObserver((entradas) => {
+    const visiveis = entradas
+      .filter((entrada) => entrada.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (!visiveis.length) return;
+
+    const idAtivo = visiveis[0].target.id;
+    links.forEach((link) => {
+      if (link.hash === `#${idAtivo}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.4, 0.7] });
+
+  secoes.forEach((secao) => observador.observe(secao));
 }
 
 // Abre e fecha o menu compacto em telas pequenas.
@@ -214,6 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderizarRoteiro();
   configurarLinks();
   configurarGameplay();
+  configurarProgresso();
+  configurarNavegacaoAtiva();
   configurarMenu();
   configurarTelaCheia();
   atualizarAno();

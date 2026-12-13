@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1e2e">
   <meta name="description" content="Aprenda C# construindo um RPG 2D na Unity, uma etapa por semana, com uma comunidade de iniciantes.">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="[NOME DO JOGO] — Aprenda C# construindo um RPG 2D">
+  <meta property="og:description" content="Uma etapa por semana, aprendendo C# e Unity na prática com uma comunidade de iniciantes.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="[NOME DO JOGO] — Aprenda C# construindo um RPG 2D">
+  <meta name="twitter:description" content="Uma etapa por semana, aprendendo C# e Unity na prática com uma comunidade de iniciantes.">
   <title>[NOME DO JOGO] — Aprenda C# construindo um RPG 2D</title>
 
   <!-- A única dependência externa é a fonte do Google Fonts. -->
@@ -99,7 +107,7 @@
     <section class="section about-section" id="sobre" aria-labelledby="about-title">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">UMA AVENTURA EM GRUPO</p>
+          <p class="section-kicker">SOBRE O PROJETO</p>
           <h2 id="about-title">Aprender fica melhor <span>fazendo junto.</span></h2>
           <p>Um projeto para tirar a programação do papel e transformar cada conceito em algo jogável.</p>
         </div>
@@ -142,6 +150,19 @@
         </div>
 
         <p class="roadmap-note"><span aria-hidden="true">✦</span> Os critérios de pronto são sugestões iniciais; revise-os para combinar com o escopo e o ritmo do projeto.</p>
+
+        <div class="roadmap-progress" role="group" aria-labelledby="progress-label">
+          <div class="progress-header">
+            <div>
+              <p class="progress-label" id="progress-label">SEU PROGRESSO</p>
+              <p class="progress-count" id="progress-count" role="status" aria-live="polite">0 de 7 semanas concluídas</p>
+            </div>
+            <button class="progress-reset" id="reset-progress" type="button" hidden>Zerar progresso</button>
+          </div>
+          <progress class="progress-meter" id="roadmap-progress" max="7" value="0" aria-label="Progresso nas sete semanas">0 de 7 semanas concluídas</progress>
+          <p class="progress-note" id="progress-note">Seu progresso fica salvo neste navegador.</p>
+        </div>
+
         <ol class="roadmap-list" id="roadmap-list" aria-label="Etapas do roteiro de sete semanas">
           <!-- Os cards são montados a partir do array ROTEIRO em script.js. -->
         </ol>
@@ -204,8 +225,8 @@
           </article>
           <article class="step-card">
             <span class="step-number" aria-hidden="true">02</span>
-            <h3>Apresente-se</h3>
-            <p>No canal de apresentações, conte um pouco sobre você e o que gostaria de aprender.</p>
+            <h3>Apresente-se no canal de apresentações</h3>
+            <p>Conte um pouco sobre você e o que gostaria de aprender para o grupo poder dar as boas-vindas.</p>
             <a class="text-link" data-link="discord" href="#links-rapidos">Encontrar a comunidade <span aria-hidden="true">↗</span></a>
           </article>
           <article class="step-card">

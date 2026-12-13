@@ -159,8 +159,13 @@ button {
   transition: color 150ms ease;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="location"] {
   color: var(--color-gold);
+}
+
+.site-nav a[aria-current="location"] {
+  border-bottom: 2px solid var(--color-gold);
 }
 
 .nav-toggle {
@@ -709,6 +714,21 @@ button {
   font-size: 0.94rem;
 }
 
+.info-card,
+.step-card,
+.roadmap-card {
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) {
+  .info-card:hover,
+  .step-card:hover,
+  .roadmap-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--color-gold);
+  }
+}
+
 /* Roteiro semanal em linha do tempo vertical. */
 .roadmap-section {
   background: linear-gradient(180deg, rgba(15, 30, 46, 0.96), rgba(23, 41, 61, 0.56));
@@ -729,6 +749,82 @@ button {
 
 .roadmap-note span {
   color: var(--color-gold);
+}
+
+.roadmap-progress {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  padding: 17px 20px 13px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-gold);
+  background: var(--color-panel);
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.progress-label {
+  margin: 0 0 2px;
+  color: var(--color-gold);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+}
+
+.progress-count {
+  margin: 0;
+  color: var(--color-cream);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.progress-reset {
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.progress-reset:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.progress-meter {
+  display: block;
+  width: 100%;
+  height: 13px;
+  margin: 12px 0 6px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  background: var(--color-bg);
+}
+
+.progress-meter::-webkit-progress-bar {
+  background: var(--color-bg);
+}
+
+.progress-meter::-webkit-progress-value {
+  background: var(--color-gold);
+  transition: width 180ms ease;
+}
+
+.progress-meter::-moz-progress-bar {
+  background: var(--color-gold);
+}
+
+.progress-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
 }
 
 .roadmap-list {
@@ -844,6 +940,59 @@ button {
   flex: 0 0 auto;
   color: var(--color-green);
   font-weight: 900;
+}
+
+.week-completion {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--color-cream);
+  font-size: 0.83rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.week-checkbox {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-content: center;
+  margin: 0;
+  appearance: none;
+  border: 2px solid var(--color-purple);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.week-checkbox::before {
+  width: 9px;
+  height: 5px;
+  border-bottom: 2px solid var(--color-bg);
+  border-left: 2px solid var(--color-bg);
+  content: "";
+  opacity: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.week-checkbox:checked {
+  border-color: var(--color-green);
+  background: var(--color-green);
+}
+
+.week-checkbox:checked::before {
+  opacity: 1;
+}
+
+.roadmap-item.is-complete .roadmap-marker {
+  border-color: var(--color-green);
+  background: var(--color-green);
+  box-shadow: 4px 4px 0 var(--color-purple);
+}
+
+.roadmap-item.is-complete .roadmap-card {
+  border-color: rgba(143, 191, 131, 0.58);
 }
 
 /* Área da build WebGL. */
@@ -1278,6 +1427,20 @@ button {
 @media (max-width: 520px) {
   .container {
     width: min(var(--page-width), calc(100% - 30px));
+  }
+
+  .roadmap-progress {
+    padding: 14px 12px 11px;
+  }
+
+  .progress-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .progress-reset {
+    margin-left: auto;
+    white-space: nowrap;
   }
 
   .brand-copy strong {
