@@ -6,9 +6,11 @@ Site estático de apresentação para uma comunidade que aprende programação c
 
 - `index.html`: estrutura e textos da página.
 - `styles.css`: identidade visual, layout responsivo e cores em `:root`.
-- `script.js`: links configuráveis e roteiro semanal.
+- `script.js`: links configuráveis, roteiro semanal e acompanhamento de progresso local.
 - `assets/gameplay.gif`: imagem ou GIF de gameplay a adicionar.
 - `assets/build/index.html`: entrada da build WebGL da Unity a adicionar quando estiver pronta.
+
+O checklist do roteiro salva o progresso no navegador da pessoa participante (localStorage); nenhum dado é enviado a um servidor.
 
 ## Personalização rápida
 
